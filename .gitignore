@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# CDK
+.cdk.staging
+cdk.out/
+
+# Build artifacts / deployment zips
+*.zip
+*.jar
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# AWS credentials (never commit these)
+.aws/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+npm-debug.log*

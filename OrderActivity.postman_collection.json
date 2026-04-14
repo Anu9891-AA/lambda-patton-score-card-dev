@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "OrderActivity API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://n90dl5hc52.execute-api.us-east-2.amazonaws.com/dev"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/score/order",
+          "host": ["{{baseUrl}}"],
+          "path": ["score", "order"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderName\": \"Agile Product Owner Sr Advisor\",\n  \"orderDate\": \"07.02.2025\",\n  \"subDate\": \"07.02.2025\",\n  \"client\": \"Cigna\",\n  \"status\": \"Active\",\n  \"tSourced\": \"Senthil\",\n  \"subBy\": \"Anita\",\n  \"candidate\": \"Komal Kumari Nahata\",\n  \"clientRecruiter\": \"Balaji\",\n  \"candidateStatus\": \"More of BA candidate, need Product Owner experience\",\n  \"feedback\": \"\",\n  \"comments\": \"\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Order",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/score/order",
+          "host": ["{{baseUrl}}"],
+          "path": ["score", "order"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client\": \"Cigna\",\n  \"orderDate\": \"07.02.2025\",\n  \"candidate\": \"Komal Kumari Nahata\",\n  \"status\": \"Hold\",\n  \"candidateStatus\": \"Cleared second round\",\n  \"feedback\": \"Strong candidate\",\n  \"comments\": \"Follow up next week\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Orders by Recruiter",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/score/orders/recruiter/Anita",
+          "host": ["{{baseUrl}}"],
+          "path": ["score", "orders", "recruiter", "Anita"]
+        }
+      }
+    },
+    {
+      "name": "Get Orders by Client",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/score/orders/client/Cigna",
+          "host": ["{{baseUrl}}"],
+          "path": ["score", "orders", "client", "Cigna"]
+        }
+      }
+    }
+  ]
+}
